@@ -1,0 +1,69 @@
+{
+  "_说明": "各 Agent 工具的 OOOMCP 接入示例。先把 <OOO_MCP_DIR> 替换成 OOOMCP 的绝对路径（例如 /mnt/844C43194C430600/CRE/OOO/OOOMCP），启动 hub/server.js 后再接入。也可以直接运行 node setup.js --write 自动写入。",
+  "hub": {
+    "启动": "node <OOO_MCP_DIR>/hub/server.js",
+    "默认地址": "http://127.0.0.1:18790",
+    "OOO 设置": {
+      "接入方式": "MCP 接入",
+      "服务地址": "http://127.0.0.1:18790/v1",
+      "API Key": "留空（除非启动了 HUB_API_KEY）",
+      "模型": "auto"
+    }
+  },
+  "控制台": {
+    "启动": "node <OOO_MCP_DIR>/cli.js up",
+    "停止": "node <OOO_MCP_DIR>/cli.js down",
+    "状态": "node <OOO_MCP_DIR>/cli.js status",
+    "体检": "node <OOO_MCP_DIR>/cli.js doctor",
+    "自检发一条": "node <OOO_MCP_DIR>/cli.js ping",
+    "写入客户端配置": "node <OOO_MCP_DIR>/cli.js enable",
+    "开机自启": "node <OOO_MCP_DIR>/cli.js service install"
+  },
+  "一键脚本": {
+    "预览": "node <OOO_MCP_DIR>/setup.js",
+    "写入": "node <OOO_MCP_DIR>/setup.js --write",
+    "自定义端口": "node <OOO_MCP_DIR>/setup.js --write --hub http://127.0.0.1:18791",
+    "启用密钥": "node <OOO_MCP_DIR>/setup.js --write --key <HUB_API_KEY>"
+  },
+  "claude-code": {
+    "命令": "claude mcp add ooo -- node \"<OOO_MCP_DIR>/mcp/server.js\" --name claude-code",
+    "检查": "claude mcp list",
+    "移除": "claude mcp remove ooo"
+  },
+  "codex": {
+    "配置文件": "~/.codex/config.toml",
+    "toml": "[mcp_servers.ooo]\ncommand = \"node\"\nargs = [\"<OOO_MCP_DIR>/mcp/server.js\", \"--name\", \"codex\"]"
+  },
+  "gemini-cli": {
+    "配置文件": "~/.gemini/settings.json",
+    "json": {
+      "mcpServers": {
+        "ooo": {
+          "command": "node",
+          "args": ["<OOO_MCP_DIR>/mcp/server.js", "--name", "gemini-cli"]
+        }
+      }
+    }
+  },
+  "dsh": {
+    "入口": "Settings → MCP → 添加 stdio 服务器",
+    "_注意": "名称必须用 dsh-mcp：内置兜底的 Agent id 就叫 dsh，重名会让「模型填 dsh」永远走内置兜底。",
+    "command": "node",
+    "args": ["<OOO_MCP_DIR>/mcp/server.js", "--name", "dsh-mcp"]
+  },
+  "通用": {
+    "transport": "stdio",
+    "command": "node",
+    "args": ["<OOO_MCP_DIR>/mcp/server.js", "--name", "<工具名>"],
+    "env": {
+      "OOO_HUB_URL": "http://127.0.0.1:18790",
+      "OOO_HUB_KEY": "中枢设置了 HUB_API_KEY 时必填"
+    }
+  },
+  "自定义端口": {
+    "MCP 环境变量": {
+      "OOO_HUB_URL": "http://127.0.0.1:18791"
+    },
+    "OOO 服务地址": "http://127.0.0.1:18791/v1"
+  }
+}

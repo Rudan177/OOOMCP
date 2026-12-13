@@ -1,0 +1,44 @@
+{
+  "name": "ooo-mcp",
+  "version": "1.2.0",
+  "private": true,
+  "description": "把 MCP Agent 工具接入 OOOInterface 的本地中枢与 MCP 服务",
+  "main": "hub/server.js",
+  "scripts": {
+    "start": "node cli.js up",
+    "stop": "node cli.js down",
+    "restart": "node cli.js restart",
+    "status": "node cli.js status",
+    "doctor": "node cli.js doctor",
+    "ping": "node cli.js ping",
+    "enable": "node cli.js enable",
+    "service": "node cli.js service",
+    "hub": "node hub/server.js",
+    "mcp": "node mcp/server.js",
+    "setup": "node setup.js",
+    "smoke": "node test/smoke.js",
+    "uninstall": "node install.js --uninstall",
+    "pack": "node tools/package.js",
+    "install:app": "node install.js",
+    "install:dry": "node setup.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "ooo": "cli.js"
+  },
+  "files": [
+    "cli.js",
+    "install.js",
+    "install.sh",
+    "install.command",
+    "install.cmd",
+    "setup.js",
+    "hub/",
+    "mcp/",
+    "clients.json",
+    "README.md",
+    "package.json"
+  ]
+}
